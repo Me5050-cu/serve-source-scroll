@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/compliance.css">
+<script src="assets/compliance.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Serve Source | Helping churches and nonprofits serve better, together</title>
 <meta name="description" content="Serve Source connects churches, nonprofits and disaster response organizations so they can serve their communities together, every day and when disaster hits.">
 <link rel="icon" href="media/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --navy:#1d2457; --navy-2:#2b3378; --night:#0b0f26; --ink:#141833;
-  --orange:#d2651c; --orange-2:#ee7d2f; --sand:#f5efe6; --paper:#fbf8f3; --muted:#5d6079; --line:rgba(20,24,51,.12);
+  --orange:#d2651c;--orange-t:#a8460f; --orange-2:#ee7d2f; --sand:#f5efe6; --paper:#fbf8f3; --muted:#5d6079; --line:rgba(20,24,51,.12);
   --display:"Bricolage Grotesque",system-ui,sans-serif; --sans:Inter,system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
   --r:22px;
 }
@@ -23,14 +25,14 @@ body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-heigh
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1240px,92vw);margin:0 auto}
-.eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+.eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--orange-t)}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02}
 h2{font-size:clamp(2.2rem,5vw,4.2rem)}
-em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--orange-t)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 .95rem/1 var(--sans);transition:transform .25s,background .25s,color .25s,box-shadow .25s;cursor:pointer;border:0}
 .btn:hover{transform:translateY(-2px)}
-.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 30px -10px rgba(210,101,28,.7)}
-.btn-o:hover{background:var(--orange-2)}
+.btn-o{background:#b4520f;color:#fff;box-shadow:0 10px 30px -10px rgba(210,101,28,.7)}
+.btn-o:hover{background:#9a4410}
 .btn-w{background:#fff;color:var(--navy)}
 .btn-g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
 .btn-g:hover{background:rgba(255,255,255,.2)}
@@ -83,9 +85,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .dispatch .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
 .dispatch .grid{display:grid;grid-template-columns:1fr 330px;gap:6vw;align-items:center}
 .dispatch .say{font:700 clamp(1.9rem,4vw,3.6rem)/1.12 var(--display);letter-spacing:-.025em}
-.dispatch .say span{opacity:.12;transition:opacity .2s}
+.dispatch .say span{opacity:.55;transition:opacity .2s}
 .dispatch .say span.on{opacity:1}
-.dispatch .say span.hl.on{color:var(--orange)}
+.dispatch .say span.hl.on{color:var(--orange-t)}
 .dispatch .who{display:flex;flex-direction:column;gap:16px}
 .dispatch .portrait{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;position:relative}
 .dispatch .portrait img{width:100%;height:120%;object-fit:cover;position:absolute;top:-10%}
@@ -113,10 +115,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .card:nth-child(2){background:#fff}
 .card:nth-child(3){background:var(--navy);color:#fff}
 .card .txt{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between}
-.card .num{font:600 .8rem var(--sans);letter-spacing:.2em;color:var(--orange)}
+.card .num{font:600 .8rem var(--sans);letter-spacing:.2em;color:var(--orange-t)}
 .card h3{font-size:clamp(2rem,3.6vw,3.3rem);margin:18px 0 18px}
 .card p{color:var(--muted);max-width:460px}
 .card:nth-child(3) p{color:rgba(255,255,255,.75)}
+.card:nth-child(3) .num,.top .eyebrow{color:#f29a5e}
 .card ul{list-style:none;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
 .card li{font:500 .82rem var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
 .card:nth-child(3) li{border-color:rgba(255,255,255,.25)}
@@ -148,7 +151,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .layer .collage img{width:100%;height:100%;object-fit:cover}
 .layer .c1{inset:0 22% 28% 0}
 .layer .c2{inset:44% 0 0 38%;border:8px solid var(--paper)}
-.layer .badge{position:absolute;left:6%;bottom:6%;width:120px;height:120px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;text-align:center;font:700 .78rem/1.25 var(--display);letter-spacing:.02em;padding:14px;animation:spin 18s linear infinite}
+.layer .badge{position:absolute;left:6%;bottom:6%;width:120px;height:120px;border-radius:50%;background:#b4520f;display:grid;place-items:center;color:#fff;text-align:center;font:700 .78rem/1.25 var(--display);letter-spacing:.02em;padding:14px;animation:spin 18s linear infinite}
 .layer .badge span{animation:spin 18s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 .layer h2{margin:16px 0 22px}
@@ -217,11 +220,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .rebuild p{color:var(--muted);font-size:1.06rem}
 .steps{margin:34px 0;display:grid;gap:0}
 .step{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:20px 0;border-top:1px solid var(--line)}
-.step .n{font:800 1.6rem/1 var(--display);color:var(--orange)}
+.step .n{font:800 1.6rem/1 var(--display);color:var(--orange-t)}
 .step b{font:700 1.1rem var(--display);display:block;margin-bottom:3px}
 .step span{color:var(--muted);font-size:.95rem}
 .promise{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--sand);font-size:.95rem}
-.promise strong{font:800 2rem/1 var(--display);color:var(--orange)}
+.promise strong{font:800 2rem/1 var(--display);color:var(--orange-t)}
 
 /* ---------- team ---------- */
 .team{padding:130px 0;background:#fff}
@@ -233,7 +236,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .mono{width:62px;height:62px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 1.2rem var(--display);margin-bottom:20px}
 .person:nth-child(2) .mono{background:var(--orange)}
 .person b{font:700 1.15rem var(--display);display:block}
-.person em{font-style:normal;font:600 .76rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--orange);display:block;margin:6px 0 12px}
+.person em{font-style:normal;font:600 .76rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-t);display:block;margin:6px 0 12px}
 .person p{font-size:.9rem;color:var(--muted);line-height:1.55}
 
 /* ---------- give ---------- */
@@ -313,6 +316,7 @@ footer .base{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="nav" id="nav">
   <div class="wrap in">
@@ -330,6 +334,7 @@ footer .base{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
     </div>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -483,7 +488,7 @@ footer .base{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
   <div class="wrap">
     <div class="grid">
       <div class="video rv" id="ytv" data-id="maaiS7qEfH8">
-        <img src="https://i.ytimg.com/vi/maaiS7qEfH8/maxresdefault.jpg" onerror="this.src='media/ltr-panel.jpg'" alt="Why Serve Source video">
+        <img src="https://i.ytimg.com/vi/maaiS7qEfH8/maxresdefault.jpg" data-fallback="media/ltr-panel.jpg" alt="Why Serve Source video">
         <div class="play"><i></i></div>
         <div class="cap"><b>Why Serve Source</b>Partner leaders, in their own words · 2:35</div>
       </div>
@@ -601,6 +606,7 @@ footer .base{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="grid">
@@ -628,143 +634,10 @@ footer .base{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
       </ul></div>
     </div>
     <div class="base"><span>© 2026 Serve Source. A 501(c)(3) nonprofit.</span><span>Design preview. Not the live site.</span></div>
-  </div>
+  <p class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="accessibility.html">Accessibility</a></p>
+</div>
 </footer>
 
-<script>
-(function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vh = () => innerHeight;
-  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
-  const nav = document.getElementById('nav');
-
-  /* split hero headline into words */
-  document.querySelectorAll('.split').forEach(el=>{
-    const walk = node => {
-      [...node.childNodes].forEach(n=>{
-        if(n.nodeType===3){
-          const frag=document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t=>{
-            if(!t) return;
-            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(t));return;}
-            const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.appendChild(i);frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if(n.nodeType===1) walk(n);
-      });
-    };
-    walk(el);
-    el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*0.05)+'s');
-  });
-
-  /* dispatch words */
-  const say = document.getElementById('say');
-  (function(){
-    const out=[];
-    [...say.childNodes].forEach(n=>{
-      if(n.nodeType===3){ n.textContent.split(/\s+/).filter(Boolean).forEach(t=>out.push(['',t])); }
-      else out.push(['hl',n.textContent]);
-    });
-    say.innerHTML = out.map(([c,t])=>`<span class="${c}">${t}</span>`).join(' ');
-  })();
-  const sayWords=[...say.querySelectorAll('span')];
-
-  /* reveal on view */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv,.reveal-img,.split').forEach(el=>io.observe(el));
-
-  /* counters */
-  const cio=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; cio.unobserve(e.target);
-    const el=e.target, end=+el.dataset.count, t0=performance.now(), d=reduce?0:1800;
-    const tick=t=>{const p=d?clamp((t-t0)/d,0,1):1; el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString(); if(p<1) requestAnimationFrame(tick);};
-    requestAnimationFrame(tick);
-  }),{threshold:.6});
-  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-
-  /* quotes rotate */
-  const qs=[...document.querySelectorAll('.q')], qb=[...document.querySelectorAll('#qnav button')]; let qi=0, qt;
-  const showQ=i=>{qi=i;qs.forEach((q,k)=>q.classList.toggle('on',k===i));qb.forEach((b,k)=>b.classList.toggle('on',k===i));};
-  qb.forEach((b,i)=>b.onclick=()=>{showQ(i);clearInterval(qt);});
-  qt=setInterval(()=>showQ((qi+1)%qs.length),7000);
-
-  /* youtube click to play */
-  const yv=document.getElementById('ytv');
-  yv.addEventListener('click',()=>{ if(yv.querySelector('iframe')) return;
-    yv.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${yv.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Why Serve Source"></iframe>`);});
-
-  /* hero video: hide poster once playing */
-  const hv=document.getElementById('heroVid');
-  hv.addEventListener('playing',()=>{document.querySelector('.hero .poster').style.opacity=0;});
-  if(reduce){hv.pause();}
-
-  const heroSec=document.querySelector('.hero'), frame=document.getElementById('heroFrame'), copy=document.getElementById('heroCopy'), after=document.getElementById('heroAfter');
-  const disp=document.querySelector('.dispatch');
-  const cards=[...document.querySelectorAll('.card')];
-  const field=document.getElementById('field'), track=document.getElementById('track'), bar=document.getElementById('bar');
-  const par=[...document.querySelectorAll('[data-speed]')];
-  const spin=document.querySelector('[data-spin]');
-
-  function sizeField(){
-    const extra = track.scrollWidth - innerWidth;
-    field.style.height = (vh() + Math.max(0,extra)) + 'px';
-  }
-  sizeField(); addEventListener('resize',sizeField); addEventListener('load',sizeField);
-
-  function frameLoop(){
-    const y=scrollY, H=vh();
-    nav.classList.toggle('solid', y > heroSec.offsetHeight - H*1.05);
-
-    if(!reduce){
-      /* hero: video shrinks into a rounded frame */
-      const hp=clamp(y/(heroSec.offsetHeight-H),0,1);
-      const e=hp*hp*(3-2*hp);
-      const ix=e*6, iy=e*9, ib=e*16;
-      frame.style.clipPath=`inset(${iy*0.6}vh ${ix}vw ${ib}vh ${ix}vw round ${e*28}px)`;
-      hv.style.transform=`scale(${1.12-e*0.12})`;
-      copy.style.transform=`translateY(${-e*60}px)`;
-      copy.style.opacity=1-clamp((hp-.35)/.4,0,1);
-      after.style.opacity=clamp((hp-.55)/.3,0,1);
-
-      /* dispatch words */
-      const r=disp.getBoundingClientRect();
-      const dp=clamp(-r.top/(disp.offsetHeight-H),0,1);
-      const n=Math.round(dp*1.15*sayWords.length);
-      sayWords.forEach((w,i)=>w.classList.toggle('on',i<n));
-
-      /* stacked cards scale back as the next one arrives */
-      cards.forEach((c,i)=>{
-        const next=cards[i+1]; if(!next){c.style.transform='';return;}
-        const nr=next.getBoundingClientRect(), cr=c.getBoundingClientRect();
-        const p=clamp(1-(nr.top-cr.top)/cr.height,0,1);
-        c.style.transform=`scale(${1-p*0.06})`; c.style.filter=`brightness(${1-p*0.25})`;
-      });
-
-      /* horizontal field */
-      const fr=field.getBoundingClientRect();
-      const extra=track.scrollWidth-innerWidth+innerWidth*0.04;
-      const fp=clamp(-fr.top/(field.offsetHeight-H),0,1);
-      track.style.transform=`translate3d(${-fp*Math.max(0,extra)}px,0,0)`;
-      bar.style.width=(fp*100)+'%';
-      track.querySelectorAll('.shot img').forEach(img=>{
-        const b=img.parentElement.getBoundingClientRect();
-        const c=(b.left+b.width/2-innerWidth/2)/innerWidth;
-        img.style.transform=`translateX(${c*-40}px)`;
-      });
-
-      /* parallax */
-      par.forEach(el=>{
-        const b=el.parentElement.getBoundingClientRect();
-        if(b.bottom<-200||b.top>H+200) return;
-        const c=(b.top+b.height/2-H/2);
-        el.style.transform=`translate3d(0,${c*-parseFloat(el.dataset.speed)}px,0)`;
-      });
-      if(spin) spin.style.transform=`rotate(${y*0.03}deg)`;
-    }
-    requestAnimationFrame(frameLoop);
-  }
-  requestAnimationFrame(frameLoop);
-})();
-</script>
+<script src="js/index.js"></script>
 </body>
 </html>
